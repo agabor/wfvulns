@@ -18,6 +18,7 @@
 # than the installed one exists. It is then updated to the lowest patched
 # version above the installed one; if several vulnerabilities apply, to the
 # highest of those targets. Plugins with no patch are only reported.
+# Updates always include plugins under version control (--include-vcs).
 #
 # Exit status: 0 = ok, 1 = at least one update failed, 2 = usage/setup error.
 
@@ -31,7 +32,7 @@ wp_path=""
 WP_CLI=${WP_CLI:-wp}
 
 usage() {
-  sed -n '3,23p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
   exit 2
 }
 
@@ -116,7 +117,7 @@ for slug in "${!target[@]}"; do
   if [[ $dry_run -eq 1 ]]; then
     continue
   fi
-  if ! wp_cmd plugin update "$slug" --version="${target[$slug]}"; then
+  if ! wp_cmd plugin update "$slug" --version="${target[$slug]}" --include-vcs; then
     echo "error: failed to update $slug" >&2
     failed=1
   fi
