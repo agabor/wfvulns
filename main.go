@@ -1,10 +1,15 @@
 // wfvulns downloads the Wordfence Intelligence v3 production vulnerability
-// feed and writes a CSV with: cve, type, slug, first_affected_version, patched_versions.
+// feed and writes two CSV files:
+//
+//   - the complete list
+//   - the records published or updated within the last N days
+//
+// Columns: cve, type, slug, first_affected_version, patched_versions.
 //
 // Usage:
 //
 //	export WORDFENCE_API_KEY=...
-//	go run . -o vulns.csv
+//	go run . -o vulns.csv -recent-o vulns-recent.csv -days 10
 package main
 
 import (
@@ -21,31 +26,37 @@ import (
 	"time"
 )
 
-const feedURL = "https://www.wordfence.com/api/intelligence/v3/vulnerabilities/production"
+const (
+	feedURL    = "https://www.wordfence.com/api/intelligence/v3/vulnerabilities/production"
+	timeLayout = "2006-01-02 15:04:05" // feed timestamps, UTC
+)
 
 type affectedRange struct {
-	FromVersion   string `json:"from_version"`
-	FromInclusive bool   `json:"from_inclusive"`
-	ToVersion     string `json:"to_version"`
-	ToInclusive   bool   `json:"to_inclusive"`
+	FromVersion string `json:"from_version"`
 }
 
 type software struct {
 	Type            string                   `json:"type"`
 	Slug            string                   `json:"slug"`
 	AffectedVersion map[string]affectedRange `json:"affected_versions"`
-	Patched         bool                     `json:"patched"`
 	PatchedVersions []string                 `json:"patched_versions"`
 }
 
 type record struct {
-	ID       string     `json:"id"`
-	CVE      string     `json:"cve"` // may be null/empty
-	Software []software `json:"software"`
+	CVE       string     `json:"cve"` // may be null/empty
+	Published string     `json:"published"`
+	Updated   string     `json:"updated"`
+	Software  []software `json:"software"`
 }
 
+type row [5]string // cve, type, slug, first_affected_version, patched_versions
+
+var header = []string{"cve", "type", "slug", "first_affected_version", "patched_versions"}
+
 func main() {
-	out := flag.String("o", "vulns.csv", "output CSV path")
+	out := flag.String("o", "vulns.csv", "output path for the complete list")
+	recentOut := flag.String("recent-o", "vulns-recent.csv", "output path for recently published/updated records")
+	days := flag.Int("days", 10, "a record is recent if published or updated within this many days")
 	timeout := flag.Duration("timeout", 10*time.Minute, "overall request timeout")
 	flag.Parse()
 
@@ -74,16 +85,120 @@ func main() {
 		fatalf("unexpected status %s: %s", resp.Status, strings.TrimSpace(string(b)))
 	}
 
-	// Write to a temp file and rename, so a failed run never leaves a truncated CSV.
-	tmp := *out + ".tmp"
+	cutoff := time.Now().UTC().Add(-time.Duration(*days) * 24 * time.Hour)
+	all, recent, badDates, err := stream(resp.Body, cutoff)
+	if err != nil {
+		fatalf("process feed: %v", err)
+	}
+	if badDates > 0 {
+		fmt.Fprintf(os.Stderr, "warning: %d records had unparsable dates and were not counted as recent\n", badDates)
+	}
+
+	// Sorted output keeps daily diffs small and stable.
+	sortRows(all)
+	sortRows(recent)
+
+	if err := writeCSV(*out, all); err != nil {
+		fatalf("write %s: %v", *out, err)
+	}
+	if err := writeCSV(*recentOut, recent); err != nil {
+		fatalf("write %s: %v", *recentOut, err)
+	}
+	fmt.Printf("wrote %d rows to %s and %d rows to %s\n", len(all), *out, len(recent), *recentOut)
+}
+
+// stream decodes the top-level JSON object one record at a time, so the
+// (100+ MB) feed is never held in memory in full.
+func stream(r io.Reader, cutoff time.Time) (all, recent []row, badDates int, err error) {
+	dec := json.NewDecoder(r)
+
+	tok, err := dec.Token()
+	if err != nil {
+		return nil, nil, 0, err
+	}
+	if d, ok := tok.(json.Delim); !ok || d != '{' {
+		return nil, nil, 0, fmt.Errorf("expected JSON object, got %v", tok)
+	}
+
+	for dec.More() {
+		if _, err := dec.Token(); err != nil { // record key (UUID)
+			return nil, nil, 0, err
+		}
+		var rec record
+		if err := dec.Decode(&rec); err != nil {
+			return nil, nil, 0, err
+		}
+
+		isRecent, ok := recentEnough(rec, cutoff)
+		if !ok {
+			badDates++
+		}
+
+		for _, sw := range rec.Software {
+			patched := strings.Join(sw.PatchedVersions, ";")
+			for _, rg := range sw.AffectedVersion {
+				rw := row{rec.CVE, sw.Type, sw.Slug, rg.FromVersion, patched}
+				all = append(all, rw)
+				if isRecent {
+					recent = append(recent, rw)
+				}
+			}
+		}
+	}
+	if _, err := dec.Token(); err != nil { // closing '}'
+		return nil, nil, 0, err
+	}
+	return all, recent, badDates, nil
+}
+
+// recentEnough reports whether the record was published or updated at or
+// after cutoff. ok is false if a non-empty date could not be parsed.
+func recentEnough(rec record, cutoff time.Time) (recent, ok bool) {
+	ok = true
+	for _, s := range []string{rec.Published, rec.Updated} {
+		if s == "" {
+			continue
+		}
+		t, err := time.Parse(timeLayout, s)
+		if err != nil {
+			ok = false
+			continue
+		}
+		if !t.Before(cutoff) {
+			recent = true
+		}
+	}
+	return recent, ok
+}
+
+func sortRows(rows []row) {
+	sort.Slice(rows, func(i, j int) bool {
+		a, b := rows[i], rows[j]
+		for _, k := range []int{2, 0, 1, 3, 4} { // slug, cve, type, first, patched
+			if a[k] != b[k] {
+				return a[k] < b[k]
+			}
+		}
+		return false
+	})
+}
+
+// writeCSV writes to a temp file and renames it, so a failed run never leaves
+// a truncated CSV behind.
+func writeCSV(path string, rows []row) error {
+	tmp := path + ".tmp"
 	f, err := os.Create(tmp)
 	if err != nil {
-		fatalf("create output: %v", err)
+		return err
 	}
 	w := csv.NewWriter(f)
-	_ = w.Write([]string{"cve", "type", "slug", "first_affected_version", "patched_versions"})
-
-	rows, err := stream(resp.Body, w)
+	err = w.Write(header)
+	for _, r := range rows {
+		if err != nil {
+			break
+		}
+		err = w.Write(r[:])
+	}
 	w.Flush()
 	if err == nil {
 		err = w.Error()
@@ -93,57 +208,9 @@ func main() {
 	}
 	if err != nil {
 		os.Remove(tmp)
-		fatalf("process feed: %v", err)
+		return err
 	}
-	if err := os.Rename(tmp, *out); err != nil {
-		fatalf("rename output: %v", err)
-	}
-	fmt.Printf("wrote %d rows to %s\n", rows, *out)
-}
-
-// stream decodes the top-level JSON object one record at a time, so the
-// (100+ MB) feed is never held in memory in full.
-func stream(r io.Reader, w *csv.Writer) (int, error) {
-	dec := json.NewDecoder(r)
-
-	if tok, err := dec.Token(); err != nil {
-		return 0, err
-	} else if d, ok := tok.(json.Delim); !ok || d != '{' {
-		return 0, fmt.Errorf("expected JSON object, got %v", tok)
-	}
-
-	rows := 0
-	for dec.More() {
-		if _, err := dec.Token(); err != nil { // record key (UUID)
-			return rows, err
-		}
-		var rec record
-		if err := dec.Decode(&rec); err != nil {
-			return rows, err
-		}
-		for _, sw := range rec.Software {
-			patched := strings.Join(sw.PatchedVersions, ";")
-
-			// Stable order for the affected ranges.
-			names := make([]string, 0, len(sw.AffectedVersion))
-			for n := range sw.AffectedVersion {
-				names = append(names, n)
-			}
-			sort.Strings(names)
-
-			for _, n := range names {
-				rg := sw.AffectedVersion[n]
-				if err := w.Write([]string{rec.CVE, sw.Type, sw.Slug, rg.FromVersion, patched}); err != nil {
-					return rows, err
-				}
-				rows++
-			}
-		}
-	}
-	if _, err := dec.Token(); err != nil { // closing '}'
-		return rows, err
-	}
-	return rows, nil
+	return os.Rename(tmp, path)
 }
 
 func fatalf(format string, a ...any) {
