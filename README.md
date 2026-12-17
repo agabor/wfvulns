@@ -41,6 +41,27 @@ Flags:
 
 `.github/workflows/fetch.yml` runs daily at 03:17 UTC and can also be started manually from the **Actions** tab (**Run workflow**). It reads the API key from the repository secret `WF_API_KEY`, regenerates both CSV files and commits them to `main` if they changed. The repository must allow Actions to write contents (Settings → Actions → General → Workflow permissions); the workflow requests `contents: write` itself.
 
+## Updating vulnerable plugins on a server
+
+`update-vulnerable.sh` compares the plugins installed in a WordPress site with `vulns-recent.csv` and updates affected ones with WP-CLI. Run it from a checkout of this repo on the server:
+
+```sh
+git pull -q
+./update-vulnerable.sh --dry-run /var/www/html   # show what would change
+./update-vulnerable.sh /var/www/html             # apply updates
+```
+
+Options: `--dry-run`, `--csv FILE` (default: `vulns-recent.csv` next to the script). Set `WP_CLI="wp --allow-root"` if you need extra WP-CLI arguments.
+
+How it decides:
+
+- A plugin is affected if its installed version is at or above `first_affected_version` (`*` = any) and a patched version above the installed one exists.
+- It is updated with `wp plugin update <slug> --version=<v>` to the lowest patched version above the installed one; if several vulnerabilities apply, to the highest of those.
+- Affected plugins with no patch are only reported as warnings.
+- The CSV has no *last* affected version, so a plugin that is already past one patch branch but below another listed patched version may be updated unnecessarily.
+- Only plugins hosted on WordPress.org can be updated to a specific version. Premium plugins (for example WP Rocket) will fail and are reported; the script exits with status 1 if any update fails.
+- Take a backup or snapshot before running it unattended.
+
 ## Data license
 
 The vulnerability data is provided by Wordfence/Defiant and MITRE under their terms. Read the [Wordfence Intelligence Terms and Conditions](https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/) before redistributing it; they require a link to the vulnerability record and the copyright notice.
