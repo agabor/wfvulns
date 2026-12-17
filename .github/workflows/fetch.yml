@@ -1,0 +1,32 @@
+name: Fetch Wordfence vulnerabilities
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily at 03:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Download and parse feed
+        env:
+          WORDFENCE_API_KEY: ${{ secrets.WF_API_KEY }}
+        run: go run . -o vulns.csv
+
+      - name: Upload CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulns-csv
+          path: vulns.csv
+          retention-days: 30
