@@ -4,7 +4,7 @@
 //   - the complete list
 //   - the records published or updated within the last N days
 //
-// Columns: cve, type, slug, first_affected_version, patched_versions.
+// Columns: cve, type, slug, first_affected_version, patched_versions, cvss.
 //
 // Usage:
 //
@@ -22,6 +22,7 @@ import (
 	"net/http"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -42,16 +43,29 @@ type software struct {
 	PatchedVersions []string                 `json:"patched_versions"`
 }
 
+type cvss struct {
+	Score *float64 `json:"score"` // may be absent/null
+}
+
 type record struct {
 	CVE       string     `json:"cve"` // may be null/empty
 	Published string     `json:"published"`
 	Updated   string     `json:"updated"`
+	CVSS      *cvss      `json:"cvss"` // may be absent/null
 	Software  []software `json:"software"`
 }
 
-type row [5]string // cve, type, slug, first_affected_version, patched_versions
+type row [6]string // cve, type, slug, first_affected_version, patched_versions, cvss
 
-var header = []string{"cve", "type", "slug", "first_affected_version", "patched_versions"}
+var header = []string{"cve", "type", "slug", "first_affected_version", "patched_versions", "cvss"}
+
+// score formats the CVSS base score, or "" if the record has none.
+func (r record) score() string {
+	if r.CVSS == nil || r.CVSS.Score == nil {
+		return ""
+	}
+	return strconv.FormatFloat(*r.CVSS.Score, 'f', -1, 64)
+}
 
 func main() {
 	out := flag.String("o", "vulns.csv", "output path for the complete list")
@@ -137,7 +151,7 @@ func stream(r io.Reader, cutoff time.Time) (all, recent []row, badDates int, err
 		for _, sw := range rec.Software {
 			patched := strings.Join(sw.PatchedVersions, ";")
 			for _, rg := range sw.AffectedVersion {
-				rw := row{rec.CVE, sw.Type, sw.Slug, rg.FromVersion, patched}
+				rw := row{rec.CVE, sw.Type, sw.Slug, rg.FromVersion, patched, rec.score()}
 				all = append(all, rw)
 				if isRecent {
 					recent = append(recent, rw)
@@ -174,7 +188,7 @@ func recentEnough(rec record, cutoff time.Time) (recent, ok bool) {
 func sortRows(rows []row) {
 	sort.Slice(rows, func(i, j int) bool {
 		a, b := rows[i], rows[j]
-		for _, k := range []int{2, 0, 1, 3, 4} { // slug, cve, type, first, patched
+		for _, k := range []int{2, 0, 1, 3, 4, 5} { // slug, cve, type, first, patched, cvss
 			if a[k] != b[k] {
 				return a[k] < b[k]
 			}

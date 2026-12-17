@@ -18,6 +18,7 @@ Both have one row per affected version range:
 | `slug` | WordPress software slug |
 | `first_affected_version` | `from_version` of the range (`*` = all versions up to the fix) |
 | `patched_versions` | patched versions joined by `;` (empty if no patch exists) |
+| `cvss` | CVSS base score of the record (empty if unscored) |
 
 Rows are sorted, so daily diffs only show real changes. The feed is streamed record by record, so the 100+ MB response is never held in memory in full.
 
@@ -49,9 +50,10 @@ Flags:
 git pull -q
 ./update-vulnerable.sh --dry-run /var/www/html   # show what would change
 ./update-vulnerable.sh /var/www/html             # apply updates
+./update-vulnerable.sh --min-cvss 7 /var/www/html  # only High and Critical
 ```
 
-Options: `--dry-run`, `--csv FILE` (default: `vulns-recent.csv` next to the script). Set `WP_CLI="wp --allow-root"` if you need extra WP-CLI arguments.
+Options: `--dry-run`, `--csv FILE` (default: `vulns-recent.csv` next to the script), `--min-cvss N` (only act on vulnerabilities with CVSS >= N; default 0 = all; 4.0 = medium and up, 7.0 = high and up, 9.0 = critical only). Rows without a CVSS score are always included. Set `WP_CLI="wp --allow-root"` if you need extra WP-CLI arguments.
 
 How it decides:
 
