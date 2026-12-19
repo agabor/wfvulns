@@ -17506,6 +17506,7 @@ CVE-2025-12352,plugin,gravityforms,*,2.9.21,9.8
 CVE-2025-12974,plugin,gravityforms,*,2.9.22,8.1
 CVE-2025-13407,plugin,gravityforms,*,2.9.23.1,9.8
 CVE-2026-103039,plugin,gravityforms,*,3.1.3,9.8
+CVE-2026-118130,plugin,gravityforms,*,3.2.3,8.1
 CVE-2026-119529,plugin,gravityforms,*,3.2.2,8.1
 CVE-2026-121566,plugin,gravityforms,*,3.2.3,9.8
 CVE-2026-12997,plugin,gravityforms,*,2.10.5,7.5
@@ -27657,7 +27658,7 @@ CVE-2026-129089,plugin,paid-member-subscriptions,*,3.1.5,5.3
 CVE-2026-129090,plugin,paid-member-subscriptions,*,3.1.5,5.3
 CVE-2026-130598,plugin,paid-member-subscriptions,*,3.1.5,5.3
 CVE-2026-135964,plugin,paid-member-subscriptions,*,3.1.6,5.3
-CVE-2026-135965,plugin,paid-member-subscriptions,*,3.1.6,9.8
+CVE-2026-135965,plugin,paid-member-subscriptions,*,3.1.6,5.3
 CVE-2026-135966,plugin,paid-member-subscriptions,*,3.1.6,4.3
 CVE-2026-135967,plugin,paid-member-subscriptions,*,3.1.6,7.3
 CVE-2026-141103,plugin,paid-member-subscriptions,*,3.1.6,8.8
@@ -29767,7 +29768,7 @@ CVE-2023-33999,plugin,premmerce-woocommerce-pinterest,1.1,,6.1
 CVE-2023-33999,plugin,premmerce-woocommerce-product-bundles,1.0,,6.1
 ,plugin,premmerce-woocommerce-product-filter,*,3.2,8.8
 CVE-2022-4974,plugin,premmerce-woocommerce-product-filter,*,3.6.2,6.3
-CVE-2024-13362,plugin,premmerce-woocommerce-product-filter,*,,6.1
+CVE-2024-13362,plugin,premmerce-woocommerce-product-filter,*,3.7.4,6.1
 CVE-2024-31359,plugin,premmerce-woocommerce-product-filter,*,3.7.3,5.3
 CVE-2023-33999,plugin,premmerce-woocommerce-toolkit,1.1,,6.1
 ,plugin,premmerce-woocommerce-variation-swatches,*,1.1,8.8
