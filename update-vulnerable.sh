@@ -108,11 +108,12 @@ while IFS=, read -r cve type slug first patched cvss; do
 done < <(tail -n +2 "$csv")
 
 failed=0
-if [[ ${#target[@]} -eq 0 ]]; then
+# ${arr[*]+x} and ${!arr[@]+...} avoid "unbound variable" on empty associative arrays under set -u.
+if [[ -z "${target[*]+x}" ]]; then
   echo "No installed plugins need updating."
 fi
 
-for slug in "${!target[@]}"; do
+for slug in ${!target[@]+"${!target[@]}"}; do
   echo "$slug: ${installed[$slug]} -> ${target[$slug]} (${cves[$slug]})"
   if [[ $dry_run -eq 1 ]]; then
     continue
@@ -123,7 +124,7 @@ for slug in "${!target[@]}"; do
   fi
 done
 
-for slug in "${!nopatch[@]}"; do
+for slug in ${!nopatch[@]+"${!nopatch[@]}"}; do
   # Skip plugins already being updated to a patched version.
   [[ -n "${target[$slug]+x}" ]] && continue
   echo "WARNING: $slug ${installed[$slug]} is affected and has no patch (${nopatch[$slug]})"
