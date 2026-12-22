@@ -188,7 +188,6 @@ CVE-2026-139940,plugin,events-manager,*,7.9,5.3
 CVE-2026-144053,plugin,events-manager,*,7.9,6.1
 CVE-2026-145346,plugin,events-manager,*,7.10,5.4
 CVE-2026-150820,plugin,events-manager,*,7.10,6.1
-CVE-2026-92614,plugin,events-manager,*,7.4.4,7.5
 CVE-2026-148751,plugin,everest-forms,*,3.7.0,7.2
 CVE-2025-60210,plugin,everest-forms-frontend-listing,*,,8.1
 CVE-2025-11982,plugin,export-all-urls,*,6.0,2.6
@@ -273,7 +272,6 @@ CVE-2025-12389,plugin,import-export-for-woocommerce,*,1.6.3,4.3
 CVE-2024-13362,plugin,inavii-social-feed-for-elementor,*,2.7.7,6.1
 CVE-2024-13362,plugin,independent-analytics,*,2.10.0,6.1
 CVE-2026-1824,plugin,infomaniak-connect-openid,*,1.0.4,6.4
-CVE-2026-149777,plugin,infusedwooPRO,*,5.1.25,5.9
 CVE-2026-152856,plugin,instawp-connect,*,0.1.4.8,8.1
 CVE-2026-115254,plugin,integracao-rd-station,*,,6.5
 CVE-2024-13362,plugin,integrate-google-drive,*,1.5.0,6.1
@@ -515,7 +513,6 @@ CVE-2024-13362,plugin,tablepress,*,3.0.3,6.1
 CVE-2024-13362,plugin,tablesome,*,1.1.17,6.1
 CVE-2026-150570,plugin,tainacan,*,1.5.2,7.2
 CVE-2026-150837,plugin,templately,*,3.9.4,7.2
-CVE-2026-123275,plugin,temporary-login-without-password,*,1.9.12,6.4
 CVE-2026-118058,plugin,testimonial-slider-and-showcase,*,3.0.5,7.2
 CVE-2026-137121,plugin,testimonial-slider-and-showcase,*,3.0.5,7.2
 CVE-2024-13362,plugin,text-to-audio,*,1.8.12,6.1
@@ -665,7 +662,6 @@ CVE-2026-144168,plugin,wp-w3all-phpbb-integration,*,3.2.8.9,8.8
 CVE-2025-32693,plugin,wp-webinarsystem,*,1.33.33,6.1
 CVE-2024-13362,plugin,wpbits-addons-for-elementor,*,,6.1
 CVE-2026-132253,plugin,wpdatatables,*,7.0,7.5
-CVE-2026-11919,plugin,wpdiscuz,*,7.8.0,5.3
 CVE-2026-144049,plugin,wpdiscuz,*,7.8.0,6.4
 CVE-2026-137797,plugin,wpdm-premium-packages,*,7.3.1,5.3
 CVE-2026-121845,plugin,wpforms,*,2.0.5.1,5.3
@@ -699,4 +695,3 @@ CVE-2026-144017,plugin,yayextra,*,2.1.1,7.2
 CVE-2024-13362,plugin,yet-another-stars-rating,*,3.4.15,6.1
 CVE-2026-132205,plugin,yith-woocommerce-subscription,*,4.24.1,7.2
 CVE-2026-148732,plugin,yop-poll,*,7.1.2,6.5
-CVE-2025-8387,plugin,zombify,*,,9.8
