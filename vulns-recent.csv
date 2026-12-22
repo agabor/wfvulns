@@ -11,7 +11,6 @@ CVE-2026-150884,plugin,acf-extended,*,0.9.3,4.3
 CVE-2026-150887,plugin,acf-extended,*,0.9.3,5.3
 CVE-2026-150888,plugin,acf-extended,*,0.9.3,7.3
 CVE-2026-150889,plugin,acf-extended,*,0.9.3,6.4
-CVE-2026-145345,plugin,acf-openstreetmap-field,*,1.6.2,5.4
 CVE-2024-13362,plugin,add-expires-headers,*,2.10.0,6.1
 CVE-2024-13362,plugin,add-fields-to-checkout-page-woocommerce,*,,6.1
 CVE-2024-13362,plugin,add-search-to-menu,*,5.5.9,6.1
@@ -19,7 +18,6 @@ CVE-2026-133856,plugin,addon-elements-for-elementor-page-builder,*,1.15.2,7.2
 CVE-2026-141007,plugin,addon-elements-for-elementor-page-builder,*,1.15.2,5.3
 CVE-2024-13362,plugin,advance-wc-analytics,*,3.16.0,6.1
 CVE-2024-13362,plugin,advanced-classifieds-and-directory-pro,*,3.2.5,6.1
-CVE-2026-142131,plugin,advanced-classifieds-and-directory-pro,*,3.5.6,6.4
 CVE-2026-141024,plugin,advanced-google-recaptcha,*,5.43,5.3
 CVE-2026-141026,plugin,advanced-google-recaptcha,*,5.43,5.3
 CVE-2026-148791,plugin,advanced-gutenberg,*,3.7.9,6.4
@@ -32,7 +30,6 @@ CVE-2026-25391,plugin,ai-content-generation,*,2.1.3,4.3
 CVE-2026-141386,plugin,ai-engine,*,3.9.9,3.8
 CVE-2024-13362,plugin,aibuddy-openai-chatgpt,*,1.8.5,6.1
 CVE-2026-144136,plugin,aiko-developer-lite,*,2.0.4,4.3
-CVE-2026-148824,plugin,ali2woo-lite,*,3.7.7,8.1
 CVE-2024-13362,plugin,alt-manager,*,1.6.6,6.1
 CVE-2026-14218,plugin,ameliabooking,*,2.4.1,4.3
 CVE-2026-147805,plugin,ameliabooking,*,2.4.11,5.3
@@ -87,6 +84,7 @@ CVE-2025-62095,plugin,bootstrap-modals,*,1.3.3,6.4
 CVE-2024-13362,plugin,bp-better-messages,*,2.7.0,6.1
 CVE-2026-141003,plugin,branda-white-labeling,*,3.4.34,6.1
 CVE-2026-150833,plugin,breadcrumb-block,*,1.2.3,7.3
+CVE-2026-147724,plugin,bricksforge,*,4.1.1,9.8
 CVE-2026-141463,plugin,browsefyi-local-font-loader-for-google-fonts,*,,9.8
 CVE-2026-1360,plugin,buddypress,*,14.5.3,7.5
 CVE-2026-151749,plugin,buddypress-media,*,4.7.20,7.2
@@ -122,7 +120,6 @@ CVE-2026-148729,plugin,cp-multi-view-calendar,*,1.4.46,6.4
 CVE-2026-148752,plugin,cryptocurrency-price-ticker-widget,*,2.10.5,6.4
 CVE-2026-151679,plugin,cryptx,*,4.2.3,7.2
 CVE-2026-150901,plugin,currency-switcher,*,1.3.5,6.4
-CVE-2026-149866,plugin,custom-checkout-fields-for-woocommerce,*,1.9.8,7.2
 CVE-2026-17174,plugin,custom-facebook-feed,*,4.10.0,6.4
 CVE-2024-13362,plugin,custom-page-templates-by-vegacorp,*,1.1.17,6.1
 CVE-2026-148655,plugin,custom-payment-gateways-woocommerce,*,2.3.0,7.2
@@ -141,7 +138,6 @@ CVE-2026-137612,plugin,disable-payment-method-for-woocommerce,*,1.1.10.12,5.3
 CVE-2026-137633,plugin,disable-payment-method-for-woocommerce,*,1.1.10.14,5.3
 CVE-2026-148733,plugin,disco,*,1.4.36,8.8
 CVE-2024-13362,plugin,display-a-meta-field-as-block,*,1.3.4,6.1
-CVE-2025-31839,plugin,dn-footer-contacts,*,,4.3
 CVE-2026-148771,plugin,dokan-lite,*,5.3.9,4.3
 CVE-2026-148782,plugin,dokan-lite,*,5.3.9,5.3
 CVE-2026-148783,plugin,dokan-lite,*,5.3.9,4.3
@@ -158,7 +154,6 @@ CVE-2026-148133,plugin,easy-optimizer,*,2.9.0,7.2
 CVE-2026-149745,plugin,easy-optimizer,*,2.9.2,4.4
 CVE-2026-145498,plugin,easy-svg,*,4.2,4.4
 CVE-2026-145500,plugin,easy-svg,4.1,4.2.2,6.4
-CVE-2026-137118,plugin,easy-swipebox,*,1.1.3,7.2
 CVE-2024-13362,plugin,eazydocs,*,2.5.9,6.1
 CVE-2026-148642,plugin,ecpay-ecommerce-for-woocommerce,*,1.1.2612081,7.2
 CVE-2026-12563,theme,educavo,*,3.4.7,6.1
@@ -179,8 +174,6 @@ CVE-2026-150553,plugin,eroom-zoom-meetings-webinar,*,1.7.3,5.3
 CVE-2026-133408,plugin,erp,*,2.1.0,8.8
 CVE-2026-136595,plugin,erp,*,2.1.0,7.2
 CVE-2026-141105,plugin,erp,*,2.0.1,5.3
-CVE-2026-147720,plugin,error-log-viewer,*,1.1.9,7.2
-CVE-2026-129325,plugin,essential-real-estate,*,5.3.7,7.2
 CVE-2026-152997,plugin,event-organiser,*,,5.3
 CVE-2026-125989,plugin,event-post,*,,6.4
 CVE-2026-148776,plugin,event-post,*,6.1.4,6.4
@@ -235,7 +228,6 @@ CVE-2026-133331,plugin,funnelkit-stripe-woo-payment-gateway,*,1.17.0.1,7.2
 CVE-2026-147726,plugin,fusion-builder,*,3.17.2,6.4
 CVE-2024-13362,plugin,ga-for-wp,*,2.10.0,6.1
 CVE-2026-120121,plugin,gamipress,*,8.2.4,6.4
-CVE-2026-149596,plugin,gamipress,*,8.2.5,5.3
 CVE-2026-149884,plugin,gamipress,*,8.2.7,6.4
 CVE-2025-9080,plugin,generic-elements-for-elementor,*,,6.4
 CVE-2024-13362,plugin,geo-mashup,*,1.13.16,6.1
@@ -277,7 +269,6 @@ CVE-2026-2717,plugin,http-headers,*,1.19.6,5.5
 CVE-2026-147306,plugin,icegram,*,3.1.52,6.1
 CVE-2026-144012,plugin,icegram-rainmaker,*,1.3.23,8.1
 CVE-2026-148818,plugin,iconvert-promoter,*,,4.3
-CVE-2026-140024,plugin,ideapush,*,8.78,6.1
 CVE-2025-12389,plugin,import-export-for-woocommerce,*,1.6.3,4.3
 CVE-2024-13362,plugin,inavii-social-feed-for-elementor,*,2.7.7,6.1
 CVE-2024-13362,plugin,independent-analytics,*,2.10.0,6.1
@@ -321,7 +312,6 @@ CVE-2026-148804,plugin,lifterlms,*,11.1.4,6.5
 CVE-2026-150891,plugin,lifterlms,*,11.1.5,6.5
 CVE-2025-13458,plugin,liner-elementor,*,1.0.4,5.4
 CVE-2026-125730,plugin,litespeed-cache,*,7.9.4,7.2
-CVE-2026-149593,plugin,location-weather,*,3.1.3,7.5
 CVE-2026-150449,plugin,location-weather,*,3.1.4,8.1
 CVE-2026-112831,plugin,login-lockdown,*,2.21,5.3
 CVE-2026-135263,plugin,login-with-ajax,*,4.6,5.4
@@ -338,7 +328,6 @@ CVE-2024-13362,plugin,master-addons,*,2.0.7.3,6.1
 CVE-2026-149544,plugin,master-addons,*,3.2.9,8.8
 CVE-2026-149591,plugin,master-addons,*,3.2.9,6.4
 CVE-2026-2989,plugin,master-slider,*,3.11.2,6.4
-CVE-2026-149761,plugin,maxgalleria,*,6.5.7,6.4
 CVE-2026-144024,plugin,media-library-assistant,*,3.45,6.1
 CVE-2026-148740,plugin,media-library-assistant,*,3.45,6.4
 CVE-2026-148810,plugin,media-library-assistant,*,3.45,6.1
@@ -361,7 +350,6 @@ CVE-2026-118073,plugin,news-kit-elementor-addons,*,1.4.9,7.5
 CVE-2026-150558,plugin,news-kit-elementor-addons,*,1.5.1,6.1
 CVE-2026-150568,plugin,news-kit-elementor-addons,*,1.5.1,7.3
 CVE-2026-137784,plugin,newsletter-email-mailing-list,*,9.5.9,5.3
-CVE-2026-116547,plugin,nex-forms-express-wp-form-builder,*,9.3.4,7.2
 CVE-2026-148749,plugin,notificationx,*,3.4.1,4.3
 CVE-2024-13362,plugin,ocean-extra,*,2.4.4,6.1
 CVE-2024-13362,plugin,open-user-map,*,1.4.1,6.1
@@ -381,7 +369,6 @@ CVE-2026-145502,plugin,paytr-sanal-pos-woocommerce-iframe-api,*,3.2.2,8.2
 CVE-2026-143984,plugin,pdf-for-wpforms,*,7.2.1,8.1
 CVE-2024-13362,plugin,pdf-poster,*,2.3.1,6.1
 CVE-2026-131860,plugin,pepro-ultimate-invoice,*,3.2.53,7.2
-CVE-2026-144398,plugin,pgall-for-woocommerce,*,5.7.4,7.2
 CVE-2025-12528,plugin,pie-forms-for-wp,*,1.6.2,8.1
 CVE-2026-150868,plugin,pixel-gallery,*,2.3.5,5.4
 CVE-2026-149587,plugin,pixelyoursite,*,11.4.9,7.5
@@ -454,7 +441,6 @@ CVE-2026-146741,plugin,redux-framework,*,4.5.20,6.4
 CVE-2026-147716,plugin,redux-framework,*,4.5.20,5.4
 CVE-2026-149846,plugin,redux-framework,*,,4.4
 CVE-2024-13362,plugin,remove-add-to-cart-woocommerce,*,,6.1
-CVE-2026-118236,plugin,rencontre,*,3.14.1,8.1
 CVE-2025-12117,theme,renden,*,,6.4
 CVE-2026-8690,plugin,rentmy-online-rental-shop,*,5.0,5.3
 CVE-2026-149762,plugin,responsive-addons-for-elementor,*,2.2.5,6.4
@@ -551,7 +537,6 @@ CVE-2024-13362,plugin,treepress,*,3.0.7,6.1
 CVE-2024-13362,plugin,tripetto,*,8.0.8,6.1
 CVE-2026-8610,plugin,ts-webfonts-for-conoha,*,2.0.5,4.3
 CVE-2026-1372,plugin,tutor-lms-elementor-addons,*,4.0.2,4.3
-CVE-2026-127338,plugin,tutor-pro,*,4.2.2,7.1
 CVE-2026-141109,plugin,twincart-generic-file-feed,*,1.0.1,7.2
 CVE-2026-148130,plugin,ultimate-addons-for-gutenberg,*,2.20.8,6.4
 CVE-2026-148817,plugin,ultimate-addons-for-gutenberg,*,2.20.9,6.4
@@ -661,12 +646,9 @@ CVE-2023-48276,plugin,wp-forms-puzzle-captcha,*,5.2.5,5.3
 CVE-2023-48278,plugin,wp-forms-puzzle-captcha,*,5.2.5,6.1
 CVE-2026-137055,plugin,wp-fundraising-donation,*,1.8.3,7.2
 CVE-2024-13362,plugin,wp-letsencrypt-ssl,*,7.7.3,6.1
-CVE-2026-93391,plugin,wp-media-folder,*,6.2.9,6.1
 CVE-2024-13362,plugin,wp-meta-and-date-remover,*,2.3.5,6.1
 CVE-2024-13362,plugin,wp-notification-bell,*,1.4.3,6.1
 CVE-2025-53314,plugin,wp-optimizer,*,3.0.1,4.3
-CVE-2026-146735,plugin,wp-photo-album-plus,*,9.3.09.001,5.4
-CVE-2026-147718,plugin,wp-photo-album-plus,*,9.3.09.001,6.4
 CVE-2024-13362,plugin,wp-post-author,*,3.8.4,6.1
 CVE-2026-148761,plugin,wp-posts-carousel,*,2.3.1,4.3
 CVE-2026-9020,plugin,wp-registration,*,6.9,8.8

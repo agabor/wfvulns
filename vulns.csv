@@ -5746,6 +5746,7 @@ CVE-2024-43950,plugin,brickscore,*,,7.2
 CVE-2024-31242,plugin,bricksforge,*,2.1.1,5.3
 CVE-2024-31243,plugin,bricksforge,*,2.1.1,5.3
 CVE-2024-31244,plugin,bricksforge,*,2.1.1,5.3
+CVE-2026-147724,plugin,bricksforge,*,4.1.1,9.8
 CVE-2026-14956,plugin,bricksforge,*,3.1.8.7,9.8
 CVE-2026-18030,plugin,bricksforge,*,3.1.8.8,9.8
 CVE-2026-34888,plugin,bricksforge,*,3.1.8.5,5.3
