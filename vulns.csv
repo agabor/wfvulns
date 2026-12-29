@@ -51686,7 +51686,7 @@ CVE-2024-2194,plugin,wp-statistics,*,14.5.1,7.2
 CVE-2025-3953,plugin,wp-statistics,*,14.13.4,5.4
 CVE-2025-55716,plugin,wp-statistics,*,14.15.2,4.3
 CVE-2025-9816,plugin,wp-statistics,*,14.15.5,7.2
-CVE-2026-130331,plugin,wp-statistics,*,4.16.20,7.5
+CVE-2026-130331,plugin,wp-statistics,*,14.16.20,7.5
 CVE-2026-131762,plugin,wp-statistics,*,14.16.20,8.8
 CVE-2026-15780,plugin,wp-statistics,*,14.16.9,7.2
 CVE-2026-16562,plugin,wp-statistics,*,14.16.10,4.3
